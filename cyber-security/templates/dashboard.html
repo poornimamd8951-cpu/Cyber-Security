@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cyber Safe | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=DM+Sans:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+<div class="app">
+  <aside id="side" aria-label="Menu">
+    <div class="logo">Cyber Safe</div>
+    <nav id="nav"></nav>
+    <button class="navbtn out" id="logoutBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span data-i18n="logout"></span></button>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <button class="menu" id="menuBtn" data-i18n="menu"></button>
+      <div class="chips" id="langs" aria-label="Language"></div>
+    </header>
+
+    <main>
+      <section id="v-home" class="view">
+        <h1 data-i18n="home_title"></h1>
+        <div class="tiles" id="tiles"></div>
+        <a class="sos" href="tel:1930" data-i18n="call_now"></a>
+      </section>
+
+      <section id="v-checker" class="view" hidden>
+        <h1 data-i18n="nav_checker"></h1>
+        <p class="sub" data-i18n="chk_sub"></p>
+        <div class="seg" role="tablist">
+          <button type="button" id="mText" role="tab" aria-selected="true" data-i18n="tab_text"></button>
+          <button type="button" id="mPhoto" role="tab" aria-selected="false" data-i18n="tab_photo"></button>
+        </div>
+        <form id="chkForm" class="panel" novalidate>
+          <textarea id="chkText" rows="5" data-ph="ph_text"></textarea>
+          <label id="drop" class="drop" for="chkFile" hidden>
+            <input id="chkFile" type="file" accept="image/*" hidden>
+            <span data-i18n="upload"></span>
+            <img id="prev" alt="" hidden>
+          </label>
+          <button class="btn primary" id="chkBtn" type="submit" data-i18n="check"></button>
+          <button class="btn" id="clearBtn" type="button" data-i18n="clear"></button>
+          <p class="note" data-i18n="private"></p>
+        </form>
+        <div id="chkResult" class="result" hidden aria-live="polite"></div>
+      </section>
+
+      <section id="v-sim" class="view" hidden>
+        <h1 data-i18n="nav_sim"></h1>
+        <div id="simBox"></div>
+      </section>
+
+      <section id="v-app" class="view" hidden>
+        <h1 data-i18n="app_title"></h1>
+        <p class="sub" data-i18n="app_sub"></p>
+        <div id="appList" class="checks panel"></div>
+        <button class="btn primary" id="appBtn" data-i18n="app_btn"></button>
+        <div id="appResult" class="result" hidden aria-live="polite"></div>
+      </section>
+
+      <section id="v-report" class="view" hidden>
+        <h1 data-i18n="rep_title"></h1>
+        <ol id="repSteps" class="rsteps"></ol>
+        <div class="actions">
+          <a class="btn primary" href="tel:1930" data-i18n="call_btn"></a>
+          <a class="btn" href="https://cybercrime.gov.in" target="_blank" rel="noopener" data-i18n="portal_btn"></a>
+        </div>
+      </section>
+
+      <section id="v-tips" class="view" hidden>
+        <h1 data-i18n="tips_title"></h1>
+        <div id="lastBox"></div>
+        <h2 data-i18n="general"></h2>
+        <ul id="genTips" class="tipsl"></ul>
+        <div class="panel done">
+          <p data-i18n="done_logout"></p>
+          <button class="btn" id="logoutBtn2" data-i18n="logout"></button>
+        </div>
+      </section>
+
+      <section id="v-settings" class="view" hidden>
+        <h1 data-i18n="nav_settings"></h1>
+        <div class="panel">
+          <h2 data-i18n="set_lang"></h2>
+          <div class="chips big" id="langSet"></div>
+          <h2 data-i18n="set_size"></h2>
+          <div class="chips big" id="sizeSet"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+<script type="module" src="/static/js/dashboard.js"></script>
+</body>
+</html>
