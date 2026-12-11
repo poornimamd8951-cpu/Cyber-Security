@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cyber Safe Dashboard</title>
+    
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #eaf2ff, #f5f8fc);
+        color: #172554;
+    }
+
+    header {
+        background: linear-gradient(135deg, #101d40, #1769aa);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .container {
+        padding: 40px;
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .container h2 {
+        margin-bottom: 25px;
+        color: #101d40;
+    }
+
+    .cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 25px;
+        justify-content: center;
+    }
+
+    .card {
+        background: white;
+        padding: 28px;
+        width: 220px;
+        border-radius: 16px;
+        box-shadow: 0 6px 20px rgba(16, 29, 64, 0.12);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 25px rgba(16, 29, 64, 0.18);
+    }
+
+    .card h3 {
+        color: #1769aa;
+    }
+
+    .card p {
+        line-height: 1.6;
+        color: #526078;
+    }
+
+    button {
+        background: #1769aa;
+        color: white;
+        border: none;
+        padding: 12px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s;
+    }
+
+    button:hover {
+        background: #101d40;
+    }
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>🛡️ Cyber Safe</h1>
+    <p>Your Online Safety Dashboard</p>
+</header>
+
+<div class="container">
+    <h2>Welcome! Stay Safe Online</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🎣 Phishing Checker</h3>
+            <p>Check suspicious links and messages.</p>
+            <button onclick="window.location.href='phishing.html'">
+    Check Now
+</button>
+        </div>
+
+        <div class="card">
+            <h3>📞 Digital Arrest</h3>
+            <p>Learn about digital arrest scams.</p>
+            <button onclick="window.location.href='digital-arrest.html'">
+    Learn More
+</button>
+        </div>
+
+        <div class="card">
+            <h3>📱 App Checker</h3>
+            <p>Understand suspicious applications.</p>
+            <button onclick="window.location.href='app-checker.html'">
+    Check App
+</button>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

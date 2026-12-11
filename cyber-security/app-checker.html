@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malicious App Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            padding: 30px;
+        }
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        h1 { color: #173b70; }
+        li { margin: 12px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Malicious Application Awareness</h1>
+
+        <p>Check these warning signs before installing an application.</p>
+
+        <h2>Safety Checklist</h2>
+
+        <label><input type="checkbox"> App downloaded from an unknown website</label><br><br>
+        <label><input type="checkbox"> App requests unnecessary permissions</label><br><br>
+        <label><input type="checkbox"> Developer information is missing</label><br><br>
+        <label><input type="checkbox"> App has suspicious reviews</label><br><br>
+        <label><input type="checkbox"> App asks for banking details or OTP</label><br><br>
+
+        <p><strong>Remember:</strong> This checklist is for awareness.
+        It cannot prove that an app is safe or malicious.</p>
+
+        <button onclick="checkApp()">Check App Safety</button>
+
+<p id="result"></p>
+
+<script>
+function checkApp() {
+    let boxes = document.querySelectorAll('input[type="checkbox"]');
+    let count = 0;
+
+    boxes.forEach(box => {
+        if (box.checked) {
+            count++;
+        }
+    });
+
+    let result = document.getElementById("result");
+
+    if (count === 0) {
+        result.innerHTML = "No warning signs selected. This does not prove the app is safe.";
+    } else {
+        result.innerHTML = count + " warning sign(s) selected. Review the app carefully before installing.";
+    }
+}
+</script>
+    </div>
+    <br><br>
+<a href="dashboard.html">Back to Dashboard</a>
+</body>
+</html>

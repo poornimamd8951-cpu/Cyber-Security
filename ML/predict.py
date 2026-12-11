@@ -1,9 +1,11 @@
 import re
+from pathlib import Path
 import joblib
 from urllib.parse import urlparse
 
-msg_model = joblib.load("ML/models/message_model.pkl")
-url_model = joblib.load("ML/models/url_model.pkl")
+BASE = Path(__file__).resolve().parent
+msg_model = joblib.load(BASE / "models" / "message_model.pkl")
+url_model = joblib.load(BASE / "models" / "url_model.pkl")
 
 KEYWORDS = ["kyc", "otp", "refund", "login", "verify", "update",
             "secure", "account", "bank", "free", "lucky", "bonus"]

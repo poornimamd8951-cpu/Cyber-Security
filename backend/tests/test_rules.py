@@ -1,10 +1,13 @@
 import pytest
 from checker import analyzer, safe_browsing
+from checker import ml as ml_bridge
 
 
 @pytest.fixture(autouse=True)
 def no_api(monkeypatch):
     monkeypatch.setattr(safe_browsing, "listed_urls", lambda urls: None)
+    monkeypatch.setattr(ml_bridge, "message_score", lambda t: None)
+    monkeypatch.setattr(ml_bridge, "link_score", lambda u: None)
 
 
 # test cases from the project report (section 7.2)

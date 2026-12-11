@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Phishing Checker</title>
+</head>
+<body>
+    <h1>🛡️ Phishing Checker</h1>
+    <p>Check suspicious links before opening them.</p>
+
+    <input type="text" placeholder="Enter suspicious URL">
+    <button onclick="checkURL()">Check URL</button>
+<p id="result"></p>
+
+<script>
+function checkURL() {
+    let url = document.querySelector("input").value;
+    let result = document.getElementById("result");
+
+    if (url.trim() === "") {
+        result.innerHTML = "Please enter a URL.";
+    } else if (!url.startsWith("https://")) {
+        result.innerHTML = "Warning: This URL does not use HTTPS. Check it carefully.";
+    } else {
+        result.innerHTML = "HTTPS detected. This does not guarantee the website is safe.";
+    }
+}
+</script>
+
+    <br><br>
+    <a href="dashboard.html">Back to Dashboard</a>
+    <br><br>
+<a href="dashboard.html">Back to Dashboard</a>
+</body>
+</html>
