@@ -1,0 +1,18 @@
+#!/bin/sh
+echo "[PRE-COMMIT] Running repository quality checks..."
+for f in $(git diff --cached --name-only --diff-filter=ACM); do
+  case "$f" in
+    .env|*/.env) echo "[BLOCKED] $f holds secrets"; exit 1 ;;
+  esac
+  if git show ":$f" | grep -qE '^(<<<<<<<|>>>>>>>) '; then
+    echo "[BLOCKED] Merge conflict marker in $f"; exit 1
+  fi
+  if git show ":$f" | grep -qE 'AIza[0-9A-Za-z_-]{30,}'; then
+    echo "[BLOCKED] Possible API key in $f"; exit 1
+  fi
+  case "$f" in
+    *.py) git show ":$f" | python -c 'import sys; compile(sys.stdin.read(), "f", "exec")' 2>/dev/null \
+      || { echo "[BLOCKED] Python syntax error in $f"; exit 1; } ;;
+  esac
+done
+echo "[PRE-COMMIT] All checks passed."
